@@ -22,7 +22,29 @@ pod 'SudGIP-pro', '~> 1.6.10'
 pod 'SudGIPWrapper-pro'
 ```
 
-### 2. Manual Integration:
+### 2. Install via Swift Package Manager
+
+Use Swift Package Manager to install the standard `SudGIP` SDK on iOS 11.0 or later.
+
+1. In Xcode, choose **File > Add Package Dependencies…** and enter `https://github.com/SudTechnology/sud-mgp-ios.git`.
+2. Set **Dependency Rule** to **Exact Version**, enter `1.6.10`, and click **Add Package**.
+3. Add the `SudGIP` product to your app target.
+
+Import the SDK in Swift.
+
+```swift
+import SudGIP
+```
+
+Import the SDK in Objective-C.
+
+```objc
+#import <SudGIP/SudGIP.h>
+```
+
+When migrating from CocoaPods or a manual installation, remove the existing `SudGIP` dependency from the same app target to avoid linking it twice. If your project uses the `SudGIPWrapper` pod, follow the CocoaPods instructions above for both the SDK and wrapper, since the pod already depends on `SudGIP`.
+
+### 3. Manual Integration:
 
 #### Download [SudGIP](https://github.com/SudTechnology/sud-mgp-ios/releases)
 
@@ -41,11 +63,11 @@ pod 'SudGIPWrapper-pro'
 pod 'SudASR', "~> 1.6.3"
 ```
 
-### 3. Supported System Versions
+### 4. Supported System Versions
 
 - iOS 11.0 and above
 
-### 4. IPA size after SDK integration
+### 5. IPA size after SDK integration
 
 The approximate IPA size increase after integrating different SDK versions is as follows:
 

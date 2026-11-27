@@ -24,7 +24,29 @@ pod 'SudGIP-pro', '~> 1.6.10'
 pod 'SudGIPWrapper-pro'
 ```
 
-### 2. 手动方式集成：
+### 2. 通过 Swift Package Manager 安装
+
+通过 SPM 安装标准版 `SudGIP` SDK，支持 iOS 11.0 及以上。
+
+1. 在 Xcode 中选择 **File > Add Package Dependencies…**，输入 `https://github.com/SudTechnology/sud-mgp-ios.git`。
+2. 将 **Dependency Rule** 设为 **Exact Version**，输入 `1.6.10`，点击 **Add Package**。
+3. 将 `SudGIP` 产品添加到 App target。
+
+Swift 中导入 SDK
+
+```swift
+import SudGIP
+```
+
+Objective-C 中导入 SDK
+
+```objc
+#import <SudGIP/SudGIP.h>
+```
+
+从 CocoaPods 或手动集成切换时，先移除同一个 App target 中原有的 `SudGIP`，避免重复链接。通过 CocoaPods 使用 `SudGIPWrapper` 的项目请按上方指引一起安装 SDK 和 Wrapper，因为该 Pod 会自动引入 `SudGIP`。
+
+### 3. 手动方式集成：
 
 #### 下载 [SudGIP](https://github.com/SudTechnology/sud-mgp-ios/releases)
 
@@ -43,11 +65,11 @@ pod 'SudGIPWrapper-pro'
 pod 'SudASR', "~> 1.6.3"
 ```
 
-### 3. 支持系统版本
+### 4. 支持系统版本
 
 - iOS 11.0 及以上
 
-### 4. SDK 集成后 IPA 大小情况
+### 5. SDK 集成后 IPA 大小情况
 
 不同版本 SDK 集成后对 IPA 包体大小的影响如下：
 
