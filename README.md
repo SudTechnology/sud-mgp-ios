@@ -26,6 +26,8 @@ pod 'SudGIPWrapper-pro'
 
 ### 2. 通过 Swift Package Manager 安装
 
+#### 标准版
+
 通过 SPM 安装标准版 `SudGIP` SDK，支持 iOS 11.0 及以上。
 
 1. 在 Xcode 中选择 **File > Add Package Dependencies…**，输入 `https://github.com/SudTechnology/sud-mgp-ios.git`。
@@ -45,6 +47,16 @@ Objective-C 中导入 SDK
 ```
 
 从 CocoaPods 或手动集成切换时，先移除同一个 App target 中原有的 `SudGIP`，避免重复链接。通过 CocoaPods 使用 `SudGIPWrapper` 的项目请按上方指引一起安装 SDK 和 Wrapper，因为该 Pod 会自动引入 `SudGIP`。
+
+#### Pro 版
+
+1. 在 Xcode 中选择 **File > Add Package Dependencies…**，输入 `https://github.com/SudTechnology/sud-mgp-ios-pro.git`。
+2. 将 **Dependency Rule** 设为 **Exact Version**，输入 `1.6.10`。
+3. 只使用 SDK 时，将 `SudGIP-pro` 加到 App target。需要 Wrapper 时，选择 `SudGIPWrapper-pro`，它会自动引入 Pro SDK 和 `MJExtension`。
+
+Swift 中使用 `import SudGIP` 或 `import SudGIPWrapper`。Objective-C 中使用 `@import SudGIP;` 或 `@import SudGIPWrapper;`。
+
+Pro 支持 `arm64` 真机和 `x86_64` 模拟器。Apple 芯片 Mac 需要使用支持 Rosetta 的模拟器运行环境。标准版和 Pro 共用 `SudGIP` 模块名，同一个 App target 选择一套。
 
 ### 3. 手动方式集成：
 

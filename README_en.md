@@ -24,6 +24,8 @@ pod 'SudGIPWrapper-pro'
 
 ### 2. Install via Swift Package Manager
 
+#### Standard edition
+
 Use Swift Package Manager to install the standard `SudGIP` SDK on iOS 11.0 or later.
 
 1. In Xcode, choose **File > Add Package Dependencies…** and enter `https://github.com/SudTechnology/sud-mgp-ios.git`.
@@ -43,6 +45,16 @@ Import the SDK in Objective-C.
 ```
 
 When migrating from CocoaPods or a manual installation, remove the existing `SudGIP` dependency from the same app target to avoid linking it twice. If your project uses the `SudGIPWrapper` pod, follow the CocoaPods instructions above for both the SDK and wrapper, since the pod already depends on `SudGIP`.
+
+#### Pro edition
+
+1. In Xcode, choose **File > Add Package Dependencies…** and enter `https://github.com/SudTechnology/sud-mgp-ios-pro.git`.
+2. Set **Dependency Rule** to **Exact Version** and enter `1.6.10`.
+3. Add `SudGIP-pro` to your app target to use the SDK directly. Choose `SudGIPWrapper-pro` if you use the wrapper. It includes the Pro SDK and `MJExtension`.
+
+Use `import SudGIP` or `import SudGIPWrapper` in Swift. Use `@import SudGIP;` or `@import SudGIPWrapper;` in Objective-C.
+
+Pro supports `arm64` iOS devices and `x86_64` simulators. On Apple silicon, use a simulator runtime that supports Rosetta. The standard and Pro editions share the `SudGIP` module name. Select one edition per app target.
 
 ### 3. Manual Integration:
 
