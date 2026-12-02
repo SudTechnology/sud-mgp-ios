@@ -66,10 +66,15 @@ Pro supports `arm64` iOS devices and `x86_64` simulators. On Apple silicon, use 
 
 ### ASR Speech Recognition Dependency (Optional)
 
-#### Note:
+Add `SudASR` when a game uses speech recognition, such as to accept spoken answers.
 
-- This library is only required for certain games, such as "Guess What I Draw," when answers need to be hit through voice.
-- Please refer to the following pod dependency instruction.
+#### Swift Package Manager
+
+1. In Xcode, choose **File > Add Package Dependencies…** and enter `https://github.com/SudTechnology/sud-asr-ios.git`.
+2. Select **Exact Version**, enter `1.6.3`, and click **Add Package**.
+3. Add the `SudASR` product to the same app target.
+
+#### CocoaPods
 
 ```ruby
 pod 'SudASR', "~> 1.6.3"

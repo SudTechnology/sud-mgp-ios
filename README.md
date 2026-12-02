@@ -68,10 +68,15 @@ Pro 支持 `arm64` 真机和 `x86_64` 模拟器。Apple 芯片 Mac 需要使用�
 
 ### ASR 语音识别依赖（可选，v1.6.0 以上版本）
 
-#### 说明：
+仅在游戏需要语音识别时添加 `SudASR`，例如通过语音提交答案的游戏。
 
-- 只有部分游戏，如你画我猜等需要通过语音命中答案时才需依赖该库
-- 请参照以下 pod 依赖指令
+#### Swift Package Manager
+
+1. 在 Xcode 中选择 **File > Add Package Dependencies…**，输入 `https://github.com/SudTechnology/sud-asr-ios.git`。
+2. 选择 **Exact Version**，输入 `1.6.3`，点击 **Add Package**。
+3. 将 `SudASR` 产品添加到同一个 App target。
+
+#### CocoaPods
 
 ```ruby
 pod 'SudASR', "~> 1.6.3"
